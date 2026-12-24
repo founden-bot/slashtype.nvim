@@ -1,7 +1,7 @@
 -- Slashtype core logic (pure Lua 5.1+ / LuaJIT / Lua 5.4 compatible, zero dependencies)
 local M = {}
 
-M.VERSION = "1.0.0"
+M.VERSION = "1.0.1"
 M.FREE_LOCAL_LIMIT = 20
 M.DEFAULT_API_BASE = "https://slashtype.co"
 
@@ -90,7 +90,8 @@ function M.normalize_snippets(raw)
         local key = kw:lower()
         if not seen[key] then
           seen[key] = true
-          local title = type(item.title) == "string" and item.title:match("^%s*(.-)%s*$") or ""
+          local raw_title = type(item.name) == "string" and item.name or item.title
+          local title = type(raw_title) == "string" and raw_title:match("^%s*(.-)%s*$") or ""
           if title == "" then
             title = kw
           end
