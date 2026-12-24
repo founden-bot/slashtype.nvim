@@ -1,0 +1,100 @@
+*slashtype.txt*  Cloud-synced /keyword text expander for Neovim
+
+==============================================================================
+CONTENTS                                                 *slashtype-contents*
+
+  1. Introduction ..................................... |slashtype-intro|
+  2. Installation ..................................... |slashtype-install|
+  3. Commands ......................................... |slashtype-commands|
+  4. Placeholders ..................................... |slashtype-placeholders|
+  5. Configuration .................................... |slashtype-config|
+  6. Privacy & Storage ................................ |slashtype-privacy|
+
+==============================================================================
+1. INTRODUCTION                                             *slashtype-intro*
+
+Slashtype expands `/keyword` snippets inside Neovim and optionally syncs your
+snippet library across Neovim, VS Code, Cursor, JetBrains IDEs, Sublime Text,
+macOS, Windows, Slack, Gmail, and browsers.
+
+Works offline immediately with 20 free local snippets and zero external Lua
+dependencies.
+
+==============================================================================
+2. INSTALLATION                                           *slashtype-install*
+
+With lazy.nvim: >lua
+  {
+    "founden-bot/slashtype.nvim",
+    version = "*",
+    opts = {
+      -- Optional opt-in keymaps (none are forced by default):
+      keymap = {
+        expand = "<C-x>/",
+        pick = "<leader>st",
+      },
+      auto_sync = false,
+    },
+  }
+<
+
+Optional nvim-cmp source: >lua
+  require("cmp").register_source("slashtype", require("slashtype.cmp").new())
+<
+
+==============================================================================
+3. COMMANDS                                              *slashtype-commands*
+
+:SlashtypeExpand                                           *:SlashtypeExpand*
+  Expands the `/keyword` immediately before the cursor in the current buffer.
+  If the buffer is read-only or `nomodifiable`, copies the expanded text to
+  your clipboard instead of throwing an error.
+
+:SlashtypePick                                               *:SlashtypePick*
+  Opens an interactive snippet picker via `vim.ui.select` (works with
+  Telescope, fzf-lua, snacks.nvim, dressing.nvim, or Neovim's built-in menu).
+
+:SlashtypeSave                                               *:SlashtypeSave*
+  Saves a new snippet (or the current visual selection) locally or to your
+  connected Slashtype cloud library.
+
+:SlashtypeConnect [key]                                   *:SlashtypeConnect*
+  Connects a scoped read-and-add Neovim app key from
+  https://slashtype.co/app/keys?app=neovim and saves it with 0600 permissions
+  in `~/.slashtype/neovim-key`.
+
+:SlashtypeSync                                               *:SlashtypeSync*
+  Fetches the latest snippets from your connected Slashtype library.
+
+:SlashtypeDisconnect                                   *:SlashtypeDisconnect*
+  Deletes `~/.slashtype/neovim-key` and switches back to offline mode.
+
+:SlashtypeStatus                                           *:SlashtypeStatus*
+  Displays plugin version, connection mode, snippet count, and cache path.
+
+==============================================================================
+4. PLACEHOLDERS                                      *slashtype-placeholders*
+
+  `{cursor}`      Places the cursor at this exact spot after expansion.
+  `{filename}`    Active buffer file name (`expand("%:t")`).
+  `{clipboard}`   System clipboard (read locally only when used in snippet).
+  `{selection}`   Selected text (when saving/inserting with selection).
+  `{date}`        Today's date (`YYYY-MM-DD`).
+  `{time}`        Current local time (`HH:MM`).
+  `{datetime}`    Date and time (`YYYY-MM-DD HH:MM`).
+
+==============================================================================
+5. CONFIGURATION                                           *slashtype-config*
+
+No keymaps are forced by default. You may pass `keymap.expand` and
+`keymap.pick` to `require("slashtype").setup(...)` or map `<Plug>(slashtype-expand)`
+and `<Plug>(slashtype-pick)` directly.
+
+==============================================================================
+6. PRIVACY & STORAGE                                      *slashtype-privacy*
+
+- Local snippets: `~/.slashtype/neovim-snippets.json`
+- Cloud app key:  `~/.slashtype/neovim-key` (chmod `0600`, never in `init.lua`)
+- Zero telemetry, zero background keylogging, zero project scanning.
+
+vim:tw=78:ts=8:ft=help:norl:
