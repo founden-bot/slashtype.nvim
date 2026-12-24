@@ -35,7 +35,8 @@ do
   check(lines[1] == "## Summary", "line 1 is ## Summary")
   check(lines[2] == "- ", "line 2 has {cursor} stripped cleanly")
   local pos = vim.api.nvim_win_get_cursor(0)
-  check(pos[1] == 2 and pos[2] == 2, "cursor landed at row 2 col 2 (got " .. pos[1] .. "," .. pos[2] .. ")")
+  -- In normal mode, cursor on 2-byte line "- " clamps to col 1 (end of line)
+  check(pos[1] == 2 and pos[2] == 1, "cursor landed at end of '- ' on row 2 (got " .. pos[1] .. "," .. pos[2] .. ")")
 end
 
 -- 3. CRLF normalization inside real buffer + custom save

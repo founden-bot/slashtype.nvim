@@ -125,6 +125,12 @@ function M.insert_snippet(snippet, opts)
   else
     target_col0 = expanded.cursor_col
   end
+  local target_line = vim.api.nvim_buf_get_lines(bufnr, target_row1 - 1, target_row1, false)[1] or ""
+  local in_insert = vim.api.nvim_get_mode().mode:sub(1, 1) == "i"
+  local max_col = in_insert and #target_line or math.max(0, #target_line - 1)
+  if target_col0 > max_col then
+    target_col0 = max_col
+  end
   vim.api.nvim_win_set_cursor(0, { target_row1, target_col0 })
   return true, expanded
 end
