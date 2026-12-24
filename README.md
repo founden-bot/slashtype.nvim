@@ -71,7 +71,7 @@ Plug 'founden-bot/slashtype.nvim'
 lua tests/run_lua_tests.lua
 
 # Real headless Neovim integration tests
-nvim --headless -u NONE --cmd "set rtp+=." -c "luafile tests/run_nvim_tests.lua" -c "qa!"
+nvim --headless -u NONE --cmd "set rtp+=." -c "runtime plugin/slashtype.lua" -c "luafile tests/run_nvim_tests.lua" -c "qa!"
 ```
 
 ## License

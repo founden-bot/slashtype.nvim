@@ -19,4 +19,4 @@ jobs:
       - name: Run pure Lua core unit tests
         run: lua5.4 tests/run_lua_tests.lua
       - name: Run real headless Neovim integration tests
-        run: nvim --headless -u NONE --cmd "set rtp+=." -c "luafile tests/run_nvim_tests.lua" -c "qa!"
+        run: nvim --headless -u NONE --cmd "set rtp+=." -c "runtime plugin/slashtype.lua" -c "luafile tests/run_nvim_tests.lua" -c "qa!"
