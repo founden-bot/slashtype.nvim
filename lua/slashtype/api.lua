@@ -1,4 +1,4 @@
--- HTTPS client for Slashtype cloud snippet library (/api/client/snippets)
+-- HTTPS client for Slashtype cloud snippet library (/api/v1/snippets)
 -- Uses curl via vim.fn.system (zero external Lua dependencies)
 local core = require("slashtype.core")
 
@@ -22,7 +22,7 @@ function M.fetch_snippets(api_base, key)
     return nil, "Not connected"
   end
   local base = (api_base or core.DEFAULT_API_BASE):gsub("/+$", "")
-  local url = base .. "/api/client/snippets"
+  local url = base .. "/api/v1/snippets"
 
   local cmd = {
     "curl",
@@ -73,11 +73,11 @@ function M.save_snippet(api_base, key, snippet)
     return false, "vim.json unavailable"
   end
   local base = (api_base or core.DEFAULT_API_BASE):gsub("/+$", "")
-  local url = base .. "/api/client/snippets"
+  local url = base .. "/api/v1/snippets"
   local payload = vim.json.encode({
     keyword = snippet.keyword,
-    title = snippet.title or snippet.keyword,
-    body = core.normalize_line_endings(snippet.body or ""),
+    name = snippet.name or snippet.title or snippet.keyword,
+    text = core.normalize_line_endings(snippet.text or snippet.body or ""),
   })
 
   local cmd = {
@@ -111,8 +111,8 @@ function M.save_snippet(api_base, key, snippet)
 
   local body, code_str = output:match("^(.*)\n(%d%d%d)$")
   local status = tonumber(code_str) or 0
-  if status == 401 or status == 403 then
-    return false, "Key was rejected (HTTP " .. status .. ")."
+  if status == 401 then
+    return false, "Key was rejected (HTTP 401). Run :SlashtypeConnect with a fresh key."
   end
   if status < 200 or status >= 300 then
     local parsed = json_decode(body)
