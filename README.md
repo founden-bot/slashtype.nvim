@@ -77,3 +77,5 @@ nvim --headless -u NONE --cmd "set rtp+=." -c "runtime plugin/slashtype.lua" -c 
 ## License
 
 MIT
+- **Obsidian (Desktop & Mobile):** [founden-bot/slashtype-obsidian](https://github.com/founden-bot/slashtype-obsidian) ([slashtype.co/obsidian](https://slashtype.co/obsidian))
+- **Logseq:** [founden-bot/slashtype-logseq](https://github.com/founden-bot/slashtype-logseq) ([slashtype.co/logseq](https://slashtype.co/logseq))
